@@ -71,4 +71,28 @@ int main() {
     return 0;
 }
 
-// МЕСТО ДЛЯ МАТЕМАТИЧЕСКИХ ОПЕРАЦИЙ
+
+double calculate(double a, double b, int operation) {
+
+    switch (operation) {
+
+    case 1:
+        return a + b;
+
+    case 2:
+        return a - b;
+
+    case 3:
+        return a * b;
+
+    case 4:
+        if (b == 0) {
+            throw "Ошибка: деление на ноль!";
+        }
+        return a / b;
+
+    default:
+        throw "Ошибка: неизвестная операция!";
+    }
+}
+
