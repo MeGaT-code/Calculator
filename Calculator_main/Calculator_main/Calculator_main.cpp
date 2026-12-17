@@ -7,6 +7,24 @@ double calculate(double a, double b, int operation);
 void showMenu();
 void showResult(double result);
 
+
+void showMenu() {
+    cout << "\n========================\n";
+    cout << "      КАЛЬКУЛЯТОР\n";
+    cout << "========================\n";
+    cout << "1. Сложение (+)\n";
+    cout << "2. Вычитание (-)\n";
+    cout << "3. Умножение (*)\n";
+    cout << "4. Деление (/)\n";
+    cout << "0. Выход\n";
+    cout << "========================\n";
+}
+
+void showResult(double result) {
+    cout << "Результат: " << result << endl;
+}
+
+
 int main() {
     double a, b, result;
     int operation;
