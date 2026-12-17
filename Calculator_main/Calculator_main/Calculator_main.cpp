@@ -26,6 +26,7 @@ void showResult(double result) {
 
 
 int main() {
+    system("chcp 1251");
     double a, b, result;
     int operation;
     int again = 1;
