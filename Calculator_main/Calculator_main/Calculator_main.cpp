@@ -1,42 +1,74 @@
-﻿#include <iostream>
+﻿
+#include <iostream>
+#include <limits>
 using namespace std;
 
-double calculate(double a, double b, char operation);
-void showInterface();
+double calculate(double a, double b, int operation);
+void showMenu();
+void showResult(double result);
 
 int main() {
-    double a, b;
-    char operation;
-    char again;
+    double a, b, result;
+    int operation;
+    int again = 1;
 
     cout << "Добро пожаловать в калькулятор!\n";
 
-    do {
-        showInterface();
+    while (again == 1) {
+        showMenu();
+
+        cout << "Выберите операцию: ";
+        if (!(cin >> operation)) {
+            cout << "Ошибка ввода!\n";
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            continue;
+        }
+
+        if (operation == 0) {
+            break;
+        }
+
+        if (operation < 1 || operation > 4) {
+            cout << "Неверная операция!\n";
+            continue;
+        }
 
         cout << "Введите первое число: ";
-        cin >> a;
-
-        cout << "Введите операцию (+, -, *, /): ";
-        cin >> operation;
+        if (!(cin >> a)) {
+            cout << "Ошибка ввода числа!\n";
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            continue;
+        }
 
         cout << "Введите второе число: ";
-        cin >> b;
+        if (!(cin >> b)) {
+            cout << "Ошибка ввода числа!\n";
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            continue;
+        }
 
         try {
-            double result = calculate(a, b, operation);
-            cout << "Результат: " << result << endl;
+            result = calculate(a, b, operation);
+            showResult(result);
         }
         catch (const char* error) {
             cout << error << endl;
         }
 
-        cout << "\nХотите продолжить? (д/н): ";
-        cin >> again;
-
-    } while (again == 'д' || again == 'Д');
+        cout << "\nПродолжить? (1 - Да, 0 - Нет): ";
+        if (!(cin >> again)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            again = 0;
+        }
+    }
 
     cout << "Калькулятор закрыт!\n";
 
     return 0;
 }
+
+// МЕСТО ДЛЯ МАТЕМАТИЧЕСКИХ ОПЕРАЦИЙ
